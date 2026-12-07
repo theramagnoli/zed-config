@@ -1,13 +1,13 @@
 {
     "theme": {
-        "dark": "New Darcula Darker",
+        "dark": "macOS Classic Dark",
         "light": "macOS Classic Light",
-        "mode": "light"
+        "mode": "dark"
     },
     "icon_theme": {
         "dark": "Colored Zed Icons Theme Dark",
         "light": "Colored Zed Icons Theme Light",
-        "mode": "light"
+        "mode": "dark"
     },
     "ui_font_family": "Monaspace Radon Semiwide",
     "ui_font_size": 14,
@@ -28,7 +28,7 @@
     "text_rendering_mode": "platform_default",
     "agent": {
         "auto_compact": {
-            "threshold": "36%"
+            "threshold": "40%"
         },
         "commit_message_instructions": "Genera un único mensaje en español: Se + verbo en 3.ª persona + resultado concreto (40–90 chars, sin punto ni prefijos). Prioriza la intención, no archivos. Cuerpo opcional (máx. 4 viñetas) solo si hay varios cambios o una decisión no evidente. No inventes nada. Devuelve solo el mensaje.",
         "commit_message_model": {
@@ -38,11 +38,12 @@
             "provider": "opencode"
         },
         "default_model": {
-            "effort": "high",
+            "effort": "medium",
             "enable_thinking": true,
-            "model": "go/muse-spark-1.3-contributor",
-            "provider": "opencode"
+            "model": "grok-4.5",
+            "provider": "x_ai_subscribed"
         },
+        "default_profile": "write",
         "dock": "right",
         "favorite_models": [
             {
@@ -80,6 +81,12 @@
                 "enable_thinking": true,
                 "model": "go/muse-spark-1.3-contributor",
                 "provider": "opencode"
+            },
+            {
+                "effort": "high",
+                "enable_thinking": true,
+                "model": "go/glm-5.3",
+                "provider": "opencode"
             }
         ],
         "sandbox_permissions": {
@@ -101,6 +108,19 @@
         }
     },
     "agent_servers": {
+        "antigravity-acp": {
+            "default_config_options": {
+                "mode": "yolo",
+                "model": "gemini-4-neon",
+                "thinking_level": "high"
+            },
+            "favorite_config_option_values": {
+                "thinking_level": [
+                    "medium"
+                ]
+            },
+            "type": "registry"
+        },
         "codex-acp": {
             "default_config_options": {
                 "fast-mode": false,
@@ -124,6 +144,7 @@
         "browser-tools-context-server": true,
         "catppuccin": true,
         "colored-zed-icons-theme": true,
+        "csv": true,
         "darcula-dark-okkano": true,
         "dockerfile": true,
         "fleet-themes": true,
@@ -154,12 +175,7 @@
         "button": false,
         "dock": "right"
     },
-    "context_servers": {
-        "Todoist": {
-            "enabled": true,
-            "url": "https://ai.todoist.net/mcp"
-        }
-    },
+    "context_servers": {},
     "cursor_blink": true,
     "cursor_shape": "block",
     "debugger": {
@@ -288,6 +304,7 @@
             ]
         },
         "TypeScript": {
+            "formatter": "prettier",
             "language_servers": [
                 "typescript-ls",
                 "!vtsls",
@@ -503,8 +520,8 @@
     },
     "title_bar": {
         "show_menus": false,
-        "show_user_menu": true,
-        "show_user_picture": true
+        "show_user_menu": false,
+        "show_user_picture": false
     },
     "toolbar": {
         "agent_review": true,
